@@ -16,7 +16,7 @@ export default function App() {
   };
 
   return (
-    <main className="bg-editorial-bg text-editorial-text font-sans transition-colors duration-300">
+    <main className="min-h-screen text-editorial-text font-sans transition-colors duration-300">
       <Hero theme={theme} toggleTheme={toggleTheme} />
     </main>
   );
