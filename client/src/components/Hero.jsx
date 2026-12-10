@@ -11,15 +11,17 @@ export default function Hero({ theme, toggleTheme }) {
     setOffset({ x, y });
   };
 
+  const isLight = theme === "light";
+
   return (
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full bg-editorial-bg hero-motion-bg flex flex-col justify-between overflow-hidden transition-colors duration-300"
+      className="relative min-h-screen w-full hero-motion-bg flex flex-col justify-between overflow-hidden transition-colors duration-300"
     >
       <TopBar theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Center Stage: Giant Red Name + Red Glow + Overlapping Cutout */}
+      {/* Center Stage: Giant Red Name + Waist Red Glow + Overlapping Cutout */}
       <div className="relative flex-1 flex items-start justify-center pt-10 sm:pt-14 w-full select-none px-4">
         <h1
           style={{
@@ -31,12 +33,12 @@ export default function Hero({ theme, toggleTheme }) {
           <span>VERMA</span>
         </h1>
 
-        {/* Radial Red Glow Gradient Behind Portrait */}
+        {/* Waist-Level Radial Red Glow Behind Portrait */}
         <div
           style={{
-            transform: `translate3d(${offset.x * 0.4}px, ${offset.y * 0.25}px, 0)`,
+            transform: `translate3d(${offset.x * 0.4}px, ${offset.y * 0.2}px, 0)`,
           }}
-          className="hero-photo-glow absolute bottom-4 sm:bottom-8 z-[5] w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full blur-2xl pointer-events-none transition-transform duration-200 ease-out"
+          className="hero-photo-glow absolute -bottom-10 sm:-bottom-14 z-[5] w-[320px] h-[200px] sm:w-[460px] sm:h-[250px] rounded-full blur-3xl pointer-events-none transition-transform duration-200 ease-out"
         />
 
         {/* Overlapping Portrait Cutout */}
@@ -67,10 +69,20 @@ export default function Hero({ theme, toggleTheme }) {
 
         {/* Bottom-Left Editorial Bio Blurb */}
         <div className="absolute left-6 sm:left-12 bottom-6 sm:bottom-10 max-w-xs z-20 border-l-2 border-editorial-red pl-3.5">
-          <p className="font-serif italic text-base sm:text-lg text-editorial-text tracking-wide mb-1">
+          <p
+            className={`font-serif italic text-base sm:text-lg tracking-wide mb-1 ${
+              isLight ? "text-[#111111] font-bold" : "text-[#F4F4F2] font-medium"
+            }`}
+          >
             Richa Kumari Verma
           </p>
-          <p className="font-grotesk text-xs sm:text-[13px] leading-relaxed text-editorial-text/75 font-light">
+          <p
+            className={`font-grotesk text-xs sm:text-[13px] leading-relaxed ${
+              isLight
+                ? "text-[#111111] font-semibold"
+                : "text-[#F4F4F2]/80 font-light"
+            }`}
+          >
             Tech enthusiast &amp; Frontend Developer crafting clean, interactive web
             experiences with React, JavaScript, HTML, CSS, and exploring Node.js &amp;
             MongoDB.
