@@ -9,6 +9,9 @@ export function TopBar({ theme, toggleTheme }) {
     setGlint({ x, active: true });
   };
 
+  const navTextColor =
+    theme === "dark" ? "text-[#B8B8B8]" : "text-[#4A4A4A]";
+
   return (
     <header className="fixed top-4 sm:top-5 left-0 right-0 z-50 flex items-center justify-center px-4 sm:px-8 pointer-events-none">
       <div className="w-full max-w-6xl flex items-center justify-between">
@@ -19,7 +22,7 @@ export function TopBar({ theme, toggleTheme }) {
         <nav
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setGlint((prev) => ({ ...prev, active: false }))}
-          className="liquid-glass pointer-events-auto relative overflow-hidden rounded-full px-5 sm:px-7 py-2.5 flex items-center gap-4 sm:gap-7 text-[10px] sm:text-xs tracking-[0.18em] uppercase font-medium text-editorial-text transition-all duration-300"
+          className={`liquid-glass pointer-events-auto relative overflow-hidden rounded-full px-5 sm:px-7 py-2.5 flex items-center gap-4 sm:gap-7 text-[10px] sm:text-xs tracking-[0.18em] uppercase font-medium transition-all duration-300 ${navTextColor}`}
         >
           {/* Subtle cursor-tracking liquid sheen */}
           <span
@@ -55,7 +58,7 @@ export function TopBar({ theme, toggleTheme }) {
           onClick={toggleTheme}
           aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          className="liquid-glass pointer-events-auto w-10 h-10 flex items-center justify-center rounded-full text-editorial-text hover:text-editorial-red hover:scale-105 transition-all duration-200"
+          className={`liquid-glass pointer-events-auto w-10 h-10 flex items-center justify-center rounded-full hover:text-editorial-red hover:scale-105 transition-all duration-200 ${navTextColor}`}
         >
           {theme === "dark" ? (
             <svg
