@@ -22,7 +22,7 @@ export default function Hero({ theme, toggleTheme }) {
       <TopBar theme={theme} toggleTheme={toggleTheme} />
 
       {/* Center Stage: Giant Red Name + Waist Red Glow + Overlapping Cutout */}
-      <div className="relative flex-1 flex items-start justify-center pt-10 sm:pt-14 w-full select-none px-4">
+      <div className="relative flex-1 flex items-start justify-center pt-24 sm:pt-28 w-full select-none px-4">
         <h1
           style={{
             transform: `translate3d(${-offset.x}px, ${-offset.y}px, 0)`,
