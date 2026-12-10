@@ -2,10 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Default Theme: Dark Mode (Matte Black + Editorial Red) */
+:root {
+  --editorial-bg: 17 17 17;         
+  --editorial-surface: 28 28 28;    
+  --editorial-text: 244 244 242;    
+  --editorial-muted: 154 154 154;   
+  --editorial-red: 227 38 38;       
+  --editorial-border: 255 255 255;
+}
+
+/* Light Mode (Warm Editorial Beige + Deep Red) */
+[data-theme="light"] {
+  --editorial-bg: 243 236 225;      
+  --editorial-surface: 232 222 206; 
+  --editorial-text: 22 22 22;       
+  --editorial-muted: 102 93 84;     
+  --editorial-red: 204 29 29;       
+  --editorial-border: 22 22 22;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+/* Subtle horizontal motion texture — Dark Mode */
 .hero-motion-bg {
   background:
     linear-gradient(180deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.35) 50%, rgba(17, 17, 17, 0.95) 100%),
@@ -16,4 +37,36 @@ html {
       transparent 2px,
       transparent 10px
     );
+}
+
+/* Subtle horizontal motion texture — Light Beige Mode */
+[data-theme="light"] .hero-motion-bg {
+  background:
+    linear-gradient(180deg, rgba(243, 236, 225, 0.9) 0%, rgba(243, 236, 225, 0.35) 50%, rgba(243, 236, 225, 0.95) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(22, 22, 22, 0.04) 0px,
+      rgba(22, 22, 22, 0.04) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+/* Red Glow Radial Gradient behind Hero Portrait */
+.hero-photo-glow {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(227, 38, 38, 0.62) 0%,
+    rgba(227, 38, 38, 0.28) 36%,
+    rgba(227, 38, 38, 0) 70%
+  );
+}
+
+[data-theme="light"] .hero-photo-glow {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(204, 29, 29, 0.42) 0%,
+    rgba(204, 29, 29, 0.18) 38%,
+    rgba(204, 29, 29, 0) 70%
+  );
 }

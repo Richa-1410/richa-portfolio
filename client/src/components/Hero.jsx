@@ -20,16 +20,16 @@ export default function Hero() {
       <TopBar label="CREATIVE PORTFOLIO" date="DEC 2026" />
 
       {/* Center Stage: Giant Red Name + Overlapping Cutout */}
-      <div className="relative flex-1 flex items-center justify-center w-full select-none px-4">
+        {/* Center Stage: Giant Red Name + Overlapping Cutout */}
+      <div className="relative flex-1 flex items-start justify-center pt-2 sm:pt-4 w-full select-none px-4">
         <h1
           style={{
             transform: `translate3d(${-offset.x}px, ${-offset.y}px, 0)`,
           }}
-          className="font-display text-editorial-red uppercase text-center leading-[0.86] tracking-tight text-[15vw] sm:text-[14vw] transition-transform duration-200 ease-out z-0"
+          className="font-display text-editorial-red uppercase text-center flex flex-col gap-4 sm:gap-6 leading-[0.9] tracking-tight text-[15vw] sm:text-[14vw] transition-transform duration-200 ease-out z-0"
         >
-          RICHA KUMARI
-          <br />
-          VERMA
+          <span>RICHA KUMARI</span>
+          <span>VERMA</span>
         </h1>
 
         {/* Overlapping Portrait Cutout */}

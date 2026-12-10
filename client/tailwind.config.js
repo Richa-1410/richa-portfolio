@@ -5,10 +5,12 @@ export default {
     extend: {
       colors: {
         editorial: {
-          black: "#111111",
-          red: "#E32626",
-          white: "#F4F4F2",
-          muted: "#9A9A9A",
+          bg: "rgb(var(--editorial-bg) / <alpha-value>)",
+          surface: "rgb(var(--editorial-surface) / <alpha-value>)",
+          text: "rgb(var(--editorial-text) / <alpha-value>)",
+          muted: "rgb(var(--editorial-muted) / <alpha-value>)",
+          red: "rgb(var(--editorial-red) / <alpha-value>)",
+          border: "rgb(var(--editorial-border) / <alpha-value>)",
         },
       },
       fontFamily: {
