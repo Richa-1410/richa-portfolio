@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { TopBar, BottomBar } from "./EditorialFrame";
 
-export default function Hero() {
+export default function Hero({ theme, toggleTheme }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [imgError, setImgError] = useState(false);
 
@@ -15,13 +15,12 @@ export default function Hero() {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full bg-editorial-black hero-motion-bg flex flex-col justify-between overflow-hidden"
+      className="relative min-h-screen w-full bg-editorial-bg hero-motion-bg flex flex-col justify-between overflow-hidden transition-colors duration-300"
     >
-      <TopBar label="CREATIVE PORTFOLIO" date="DEC 2026" />
+      <TopBar theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Center Stage: Giant Red Name + Overlapping Cutout */}
-        {/* Center Stage: Giant Red Name + Overlapping Cutout */}
-      <div className="relative flex-1 flex items-start justify-center pt-2 sm:pt-4 w-full select-none px-4">
+      {/* Center Stage: Giant Red Name + Red Glow + Overlapping Cutout */}
+      <div className="relative flex-1 flex items-start justify-center pt-10 sm:pt-14 w-full select-none px-4">
         <h1
           style={{
             transform: `translate3d(${-offset.x}px, ${-offset.y}px, 0)`,
@@ -31,6 +30,14 @@ export default function Hero() {
           <span>RICHA KUMARI</span>
           <span>VERMA</span>
         </h1>
+
+        {/* Radial Red Glow Gradient Behind Portrait */}
+        <div
+          style={{
+            transform: `translate3d(${offset.x * 0.4}px, ${offset.y * 0.25}px, 0)`,
+          }}
+          className="hero-photo-glow absolute bottom-4 sm:bottom-8 z-[5] w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full blur-2xl pointer-events-none transition-transform duration-200 ease-out"
+        />
 
         {/* Overlapping Portrait Cutout */}
         <div
@@ -44,11 +51,11 @@ export default function Hero() {
               src="/hero-portrait.png"
               alt="Richa Kumari Verma"
               onError={() => setImgError(true)}
-              className="h-full w-auto object-contain contrast-110 drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)]"
+              className="h-full w-auto object-contain contrast-110 drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)]"
             />
           ) : (
-            <div className="h-[52vh] w-[260px] sm:w-[320px] border border-white/15 bg-neutral-900/80 backdrop-blur-sm flex flex-col items-center justify-center text-center px-6 mb-4">
-              <span className="font-display text-2xl tracking-wider text-editorial-white">
+            <div className="h-[52vh] w-[260px] sm:w-[320px] border border-editorial-border/15 bg-editorial-surface/80 backdrop-blur-sm flex flex-col items-center justify-center text-center px-6 mb-4">
+              <span className="font-display text-2xl tracking-wider text-editorial-text">
                 YOUR PHOTO HERE
               </span>
               <span className="text-xs text-editorial-muted mt-2">
@@ -58,14 +65,15 @@ export default function Hero() {
           )}
         </div>
 
-        {/* Bottom-Left Editorial Bio Blurb (Updated Font Style) */}
+        {/* Bottom-Left Editorial Bio Blurb */}
         <div className="absolute left-6 sm:left-12 bottom-6 sm:bottom-10 max-w-xs z-20 border-l-2 border-editorial-red pl-3.5">
-          <p className="font-serif italic text-base sm:text-lg text-editorial-white tracking-wide mb-1">
+          <p className="font-serif italic text-base sm:text-lg text-editorial-text tracking-wide mb-1">
             Richa Kumari Verma
           </p>
-          <p className="font-grotesk text-xs sm:text-[13px] leading-relaxed text-editorial-white/75 font-light">
+          <p className="font-grotesk text-xs sm:text-[13px] leading-relaxed text-editorial-text/75 font-light">
             Tech enthusiast &amp; Frontend Developer crafting clean, interactive web
-            experiences with React, JavaScript, HTML, CSS, and exploring Node.js &amp; MongoDB.
+            experiences with React, JavaScript, HTML, CSS, and exploring Node.js &amp;
+            MongoDB.
           </p>
         </div>
       </div>
