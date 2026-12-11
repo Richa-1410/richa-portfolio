@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import useInView from "../hooks/useInView";
 import skillsData, { skillCategories } from "../data/skills";
 
-// Har baar 360-degree random directions (top, bottom, left, right, corners) generate karta hai
+// 360-degree random directions with calm glide distance & rotation
 function generateRandomVectors(items) {
   const angles = items.map((_, i) => (i / items.length) * Math.PI * 2);
 
-  // Shuffle angles so every icon gets a fresh random side on each trigger
+  // Shuffle angles so every icon gets a fresh random direction on each trigger
   for (let i = angles.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [angles[i], angles[j]] = [angles[j], angles[i]];
@@ -15,11 +15,11 @@ function generateRandomVectors(items) {
   const vectors = {};
   items.forEach((item, idx) => {
     const angle = angles[idx] + (Math.random() - 0.5) * 0.45;
-    const distance = 300 + Math.random() * 240; // 300px to 540px off-center
+    const distance = 250 + Math.random() * 170;
     vectors[item.id] = {
       x: Math.round(Math.cos(angle) * distance),
       y: Math.round(Math.sin(angle) * distance),
-      rot: Math.round((Math.random() - 0.5) * 110),
+      rot: Math.round((Math.random() - 0.5) * 65),
     };
   });
 
@@ -44,7 +44,7 @@ export default function Skills({ theme }) {
     }
   }, [isVisible]);
 
-  // Navbar mein SKILLS click karne par (chahe already #skills par ho) fresh bounce replay ho
+  // Navbar mein SKILLS click karne par fresh 360-degree smooth assembly replay ho
   useEffect(() => {
     const triggerReplay = () => {
       setReplayPulse(true);
@@ -149,10 +149,10 @@ export default function Skills({ theme }) {
           })}
         </div>
 
-        {/* 360° Random Bounce-Assemble Stage */}
+        {/* 360° Smooth & Slow Glide-Assemble Stage */}
         <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 py-6 min-h-[280px]">
           {filteredSkills.map((skill, index) => {
-            const v = vectors[skill.id] || { x: 0, y: -320, rot: 20 };
+            const v = vectors[skill.id] || { x: 0, y: -280, rot: 15 };
 
             return (
               <div
@@ -161,7 +161,7 @@ export default function Skills({ theme }) {
                   "--sx": `${v.x}px`,
                   "--sy": `${v.y}px`,
                   "--sr": `${v.rot}deg`,
-                  animationDelay: `${index * 110}ms`,
+                  animationDelay: `${index * 150}ms`,
                 }}
                 className={`${skill.offsetY} will-change-transform ${
                   assembled ? "animate-bounce-assemble" : "opacity-0"

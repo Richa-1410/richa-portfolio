@@ -152,26 +152,18 @@ html[data-theme="light"] body {
     0 10px 22px rgba(17, 17, 17, 0.14);
 }
 /* Multi-Bounce 360° Assemble Animation for Tech Stack Icons */
+/* Smooth & Slow 360° Glide-Assemble Animation */
 @keyframes bounceAssemble {
   0% {
     opacity: 0;
-    transform: translate3d(var(--sx), var(--sy), 0) rotate(var(--sr)) scale(0.35);
+    transform: translate3d(var(--sx), var(--sy), 0) rotate(var(--sr)) scale(0.5);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  35% {
+  70% {
     opacity: 1;
-  }
-  62% {
-    opacity: 1;
-    transform: translate3d(calc(var(--sx) * -0.12), calc(var(--sy) * -0.12), 0)
-      rotate(calc(var(--sr) * -0.22)) scale(1.14);
-  }
-  77% {
-    transform: translate3d(calc(var(--sx) * 0.055), calc(var(--sy) * 0.055), 0)
-      rotate(calc(var(--sr) * 0.09)) scale(0.92);
-  }
-  90% {
-    transform: translate3d(calc(var(--sx) * -0.022), calc(var(--sy) * -0.022), 0)
-      rotate(calc(var(--sr) * -0.03)) scale(1.04);
+    transform: translate3d(calc(var(--sx) * -0.05), calc(var(--sy) * -0.05), 0)
+      rotate(calc(var(--sr) * -0.06)) scale(1.05);
+    animation-timing-function: ease-in-out;
   }
   100% {
     opacity: 1;
@@ -180,5 +172,5 @@ html[data-theme="light"] body {
 }
 
 .animate-bounce-assemble {
-  animation: bounceAssemble 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  animation: bounceAssemble 2.6s both;
 }
