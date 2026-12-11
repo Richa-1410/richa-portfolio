@@ -151,3 +151,34 @@ html[data-theme="light"] body {
     inset 0 -1.5px 2px rgba(17, 17, 17, 0.2),
     0 10px 22px rgba(17, 17, 17, 0.14);
 }
+/* Multi-Bounce 360° Assemble Animation for Tech Stack Icons */
+@keyframes bounceAssemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) rotate(var(--sr)) scale(0.35);
+  }
+  35% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sx) * -0.12), calc(var(--sy) * -0.12), 0)
+      rotate(calc(var(--sr) * -0.22)) scale(1.14);
+  }
+  77% {
+    transform: translate3d(calc(var(--sx) * 0.055), calc(var(--sy) * 0.055), 0)
+      rotate(calc(var(--sr) * 0.09)) scale(0.92);
+  }
+  90% {
+    transform: translate3d(calc(var(--sx) * -0.022), calc(var(--sy) * -0.022), 0)
+      rotate(calc(var(--sr) * -0.03)) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-bounce-assemble {
+  animation: bounceAssemble 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
