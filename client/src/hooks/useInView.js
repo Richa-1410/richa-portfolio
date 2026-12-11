@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function useInView(threshold = 0.2) {
+export default function useInView(threshold = 0.2, triggerOnce = true) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -12,7 +12,11 @@ export default function useInView(threshold = 0.2) {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.unobserve(element);
+          if (triggerOnce) {
+            observer.unobserve(element);
+          }
+        } else if (!triggerOnce) {
+          setIsVisible(false);
         }
       },
       { threshold }
@@ -20,7 +24,7 @@ export default function useInView(threshold = 0.2) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, triggerOnce]);
 
   return [ref, isVisible];
 }

@@ -1,13 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useInView from "../hooks/useInView";
 import skillsData, { skillCategories } from "../data/skills";
 
 export default function Skills({ theme }) {
-  const [sectionRef, isVisible] = useInView(0.15);
+  // triggerOnce = false -> har baar scroll karke ya navbar se aane par icons udd kar assemble honge
+  const [sectionRef, isVisible] = useInView(0.15, false);
   const [activeCategory, setActiveCategory] = useState("All");
   const [hoveredSkill, setHoveredSkill] = useState(null);
+  const [replayPulse, setReplayPulse] = useState(false);
 
   const isLight = theme === "light";
+
+  // Agar user navbar mein SKILLS link click kare toh animation cleanly replay ho
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === "#skills") {
+        setReplayPulse(true);
+        setTimeout(() => setReplayPulse(false), 80);
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const assembled = isVisible && !replayPulse;
 
   const filteredSkills =
     activeCategory === "All"
@@ -24,12 +41,12 @@ export default function Skills({ theme }) {
         {/* Editorial Section Header */}
         <div
           className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 transition-all duration-700 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            assembled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
           <div>
             <p className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-editorial-red font-semibold mb-4">
-              03 / Skills
+              03 / Tech Stack
             </p>
             <h2 className="font-display uppercase text-editorial-text leading-[0.9] tracking-tight text-6xl sm:text-7xl md:text-8xl">
               TOOLS &amp;
@@ -50,7 +67,7 @@ export default function Skills({ theme }) {
               React.js, JavaScript, Tailwind CSS, HTML5, CSS3, Node.js,
               Express.js, MongoDB, C++, and Python
             </span>{" "}
-            - along with VS Code and GitHub to build clean, reliable web
+            — along with VS Code and GitHub to build clean, reliable web
             applications.
           </p>
         </div>
@@ -58,7 +75,7 @@ export default function Skills({ theme }) {
         {/* Category Filter Pills */}
         <div
           className={`flex flex-wrap items-center gap-2.5 sm:gap-3 mb-14 transition-all duration-700 delay-100 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            assembled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
           {skillCategories.map((category) => {
@@ -79,23 +96,31 @@ export default function Skills({ theme }) {
           })}
         </div>
 
-        {/* Floating Compact Liquid-Glass Icons Stage */}
-        <div
-          className={`flex flex-wrap items-center justify-center gap-8 sm:gap-12 py-6 min-h-[280px] transition-all duration-700 delay-150 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          {filteredSkills.map((skill) => (
-            <div key={skill.id} className={skill.offsetY}>
+        {/* Scattered Fly-In & Assemble Stage */}
+        <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 py-6 min-h-[280px]">
+          {filteredSkills.map((skill, index) => (
+            <div
+              key={skill.id}
+              style={{
+                transform: assembled
+                  ? "translate3d(0, 0, 0) rotate(0deg) scale(1)"
+                  : `translate3d(${skill.enterFrom.x}px, ${skill.enterFrom.y}px, 0) rotate(${skill.enterFrom.rotate}deg) scale(0.55)`,
+                opacity: assembled ? 1 : 0,
+                transitionProperty: "transform, opacity",
+                transitionDuration: assembled ? "850ms" : "220ms",
+                transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                transitionDelay: assembled ? `${index * 65}ms` : "0ms",
+              }}
+              className={`${skill.offsetY} will-change-transform`}
+            >
+              {/* Inner Floating Wrapper (independent of fly-in transform) */}
               <div
                 onMouseEnter={() => setHoveredSkill(skill)}
                 onMouseLeave={() => setHoveredSkill(null)}
                 style={{ animationDelay: skill.delay }}
                 className={`float-card ${skill.floatClass} group flex flex-col items-center gap-2.5 cursor-pointer`}
               >
-                {/* Tight Borderless Liquid-Glass Icon Wrapper */}
                 <div className="liquid-glass-icon relative w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-[20px] flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110">
-                  {/* Subtle top specular glass reflection */}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-2 top-0.5 h-4 rounded-full bg-gradient-to-b from-white/30 to-transparent opacity-70"
@@ -111,7 +136,6 @@ export default function Skills({ theme }) {
                   />
                 </div>
 
-                {/* Minimal Label Below Icon */}
                 <span
                   className={`font-grotesk text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-medium transition-colors group-hover:text-editorial-red ${
                     isLight ? "text-[#111111]/85" : "text-[#F4F4F2]/75"
@@ -142,7 +166,7 @@ export default function Skills({ theme }) {
           >
             {hoveredSkill
               ? `${hoveredSkill.name} — ${hoveredSkill.tagline}`
-              : `${filteredSkills.length} technologies ready for production builds.`}
+              : `${filteredSkills.length} core technologies in active workflow.`}
           </p>
         </div>
       </div>

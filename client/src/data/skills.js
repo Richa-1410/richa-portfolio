@@ -7,6 +7,7 @@ const skillsData = [
     floatClass: "float-slow",
     delay: "0s",
     offsetY: "mt-0",
+    enterFrom: { x: -240, y: -150, rotate: -28 },
     tagline: "Component-driven UIs & Hooks",
   },
   {
@@ -17,6 +18,7 @@ const skillsData = [
     floatClass: "float-medium",
     delay: "0.6s",
     offsetY: "sm:mt-8",
+    enterFrom: { x: -130, y: 190, rotate: 22 },
     tagline: "ES6+, Async Logic & DOM Interactivity",
   },
   {
@@ -27,6 +29,7 @@ const skillsData = [
     floatClass: "float-alt",
     delay: "1.1s",
     offsetY: "mt-0",
+    enterFrom: { x: 0, y: -210, rotate: -18 },
     tagline: "Utility-first Responsive Styling",
   },
   {
@@ -37,6 +40,7 @@ const skillsData = [
     floatClass: "float-slow",
     delay: "0.3s",
     offsetY: "sm:mt-6",
+    enterFrom: { x: 160, y: -160, rotate: 25 },
     tagline: "Semantic & Accessible Markup",
   },
   {
@@ -47,6 +51,7 @@ const skillsData = [
     floatClass: "float-medium",
     delay: "1.4s",
     offsetY: "mt-0",
+    enterFrom: { x: 260, y: -90, rotate: -20 },
     tagline: "Layouts, Animations & Glassmorphism",
   },
   {
@@ -57,6 +62,7 @@ const skillsData = [
     floatClass: "float-alt",
     delay: "0.8s",
     offsetY: "sm:mt-10",
+    enterFrom: { x: 280, y: 140, rotate: 30 },
     tagline: "Event-driven Server Runtime",
   },
   {
@@ -68,6 +74,7 @@ const skillsData = [
     floatClass: "float-slow",
     delay: "1.7s",
     offsetY: "mt-0",
+    enterFrom: { x: -260, y: 80, rotate: -25 },
     tagline: "REST APIs & Backend Routing",
   },
   {
@@ -78,6 +85,7 @@ const skillsData = [
     floatClass: "float-medium",
     delay: "0.4s",
     offsetY: "sm:mt-6",
+    enterFrom: { x: 220, y: 190, rotate: 24 },
     tagline: "NoSQL Document Databases & Atlas",
   },
   {
@@ -88,6 +96,7 @@ const skillsData = [
     floatClass: "float-alt",
     delay: "1.2s",
     offsetY: "mt-0",
+    enterFrom: { x: 290, y: -140, rotate: -30 },
     tagline: "DSA, Recursion & OOP",
   },
   {
@@ -98,6 +107,7 @@ const skillsData = [
     floatClass: "float-slow",
     delay: "0.9s",
     offsetY: "sm:mt-8",
+    enterFrom: { x: -210, y: 190, rotate: 26 },
     tagline: "Scripting & Data Analysis",
   },
   {
@@ -108,6 +118,7 @@ const skillsData = [
     floatClass: "float-medium",
     delay: "1.5s",
     offsetY: "mt-0",
+    enterFrom: { x: 40, y: 220, rotate: -16 },
     tagline: "Primary Code Editor & Workflow",
   },
   {
@@ -119,6 +130,7 @@ const skillsData = [
     floatClass: "float-alt",
     delay: "0.2s",
     offsetY: "sm:mt-6",
+    enterFrom: { x: 210, y: 170, rotate: 28 },
     tagline: "Version Control & Collaboration",
   },
 ];
