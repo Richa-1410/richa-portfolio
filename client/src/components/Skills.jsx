@@ -29,7 +29,7 @@ export default function Skills({ theme }) {
         >
           <div>
             <p className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-editorial-red font-semibold mb-4">
-              03 / Tech Stack
+              03 / Skills
             </p>
             <h2 className="font-display uppercase text-editorial-text leading-[0.9] tracking-tight text-6xl sm:text-7xl md:text-8xl">
               TOOLS &amp;
@@ -39,20 +39,25 @@ export default function Skills({ theme }) {
           </div>
 
           <p
-            className={`max-w-sm font-grotesk text-xs sm:text-sm leading-relaxed ${
+            className={`max-w-md font-grotesk text-xs sm:text-sm leading-relaxed ${
               isLight
-                ? "text-[#111111]/85 font-medium"
-                : "text-[#F4F4F2]/70 font-light"
+                ? "text-[#111111]/90 font-medium"
+                : "text-[#F4F4F2]/75 font-light"
             }`}
           >
-            Hover over any floating icon to pause &amp; inspect, or filter by
-            stack layer below.
+            I actively use and am proficient in{" "}
+            <span className="text-editorial-red font-medium">
+              React.js, JavaScript, Tailwind CSS, HTML5, CSS3, Node.js,
+              Express.js, MongoDB, C++, and Python
+            </span>{" "}
+            - along with VS Code and GitHub to build clean, reliable web
+            applications.
           </p>
         </div>
 
         {/* Category Filter Pills */}
         <div
-          className={`flex flex-wrap items-center gap-2.5 sm:gap-3 mb-12 transition-all duration-700 delay-100 ease-out ${
+          className={`flex flex-wrap items-center gap-2.5 sm:gap-3 mb-14 transition-all duration-700 delay-100 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -74,9 +79,9 @@ export default function Skills({ theme }) {
           })}
         </div>
 
-        {/* Floating Icons Stage */}
+        {/* Floating Compact Liquid-Glass Icons Stage */}
         <div
-          className={`flex flex-wrap items-center justify-center gap-6 sm:gap-9 py-6 min-h-[300px] transition-all duration-700 delay-150 ease-out ${
+          className={`flex flex-wrap items-center justify-center gap-8 sm:gap-12 py-6 min-h-[280px] transition-all duration-700 delay-150 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
@@ -86,25 +91,30 @@ export default function Skills({ theme }) {
                 onMouseEnter={() => setHoveredSkill(skill)}
                 onMouseLeave={() => setHoveredSkill(null)}
                 style={{ animationDelay: skill.delay }}
-                className={`float-card ${skill.floatClass} liquid-glass group relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl flex flex-col items-center justify-center gap-2.5 p-4 cursor-pointer transition-all duration-300 hover:scale-110 hover:border-editorial-red/80`}
+                className={`float-card ${skill.floatClass} group flex flex-col items-center gap-2.5 cursor-pointer`}
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(circle_at_center,rgba(227,38,38,0.24),transparent_70%)]"
-                />
+                {/* Tight Borderless Liquid-Glass Icon Wrapper */}
+                <div className="liquid-glass-icon relative w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-[20px] flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110">
+                  {/* Subtle top specular glass reflection */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2 top-0.5 h-4 rounded-full bg-gradient-to-b from-white/30 to-transparent opacity-70"
+                  />
 
-                <img
-                  src={skill.icon}
-                  alt={skill.name}
-                  loading="lazy"
-                  className={`relative z-10 w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform duration-300 group-hover:scale-110 ${
-                    skill.invertOnDark && !isLight ? "invert" : ""
-                  }`}
-                />
+                  <img
+                    src={skill.icon}
+                    alt={skill.name}
+                    loading="lazy"
+                    className={`relative z-10 w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105 ${
+                      skill.invertOnDark && !isLight ? "invert" : ""
+                    }`}
+                  />
+                </div>
 
+                {/* Minimal Label Below Icon */}
                 <span
-                  className={`relative z-10 font-grotesk text-[11px] sm:text-xs tracking-wide uppercase font-semibold transition-colors group-hover:text-editorial-red ${
-                    isLight ? "text-[#111111]" : "text-[#F4F4F2]/90"
+                  className={`font-grotesk text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-medium transition-colors group-hover:text-editorial-red ${
+                    isLight ? "text-[#111111]/85" : "text-[#F4F4F2]/75"
                   }`}
                 >
                   {skill.name}
@@ -115,11 +125,11 @@ export default function Skills({ theme }) {
         </div>
 
         {/* Live Editorial Inspector Bar */}
-        <div className="mt-10 pt-5 border-t border-editorial-border/20 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-grotesk">
+        <div className="mt-12 pt-5 border-t border-editorial-border/20 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-grotesk">
           <div className="flex items-center gap-3">
             <span className="inline-block w-2 h-2 rounded-full bg-editorial-red" />
             <span className="uppercase tracking-[0.18em] text-[11px] text-editorial-muted font-semibold">
-              {hoveredSkill ? hoveredSkill.category : "Stack Overview"}
+              {hoveredSkill ? hoveredSkill.category : "Core Skills"}
             </span>
           </div>
 
