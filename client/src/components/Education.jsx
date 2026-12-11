@@ -5,15 +5,14 @@ import educationData from "../data/education";
 export default function Education({ theme }) {
   const [sectionRef, isVisible] = useInView(0.18);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  // 0 = try /education-portrait.png, 1 = fallback /hero-portrait.png, 2 = placeholder
   const [imgStage, setImgStage] = useState(0);
 
   const isLight = theme === "light";
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
     setTilt({ x, y });
   };
 
@@ -30,45 +29,51 @@ export default function Education({ theme }) {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen w-full flex items-center px-6 sm:px-12 py-24 sm:py-32 overflow-hidden"
+      className="relative min-h-screen w-full flex items-center px-6 sm:px-12 pt-32 sm:pt-36 pb-24 scroll-mt-10 overflow-hidden"
     >
-      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-        {/* Left Column: Signature Red Circle + Portrait Cutout (Mirrored from About) */}
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left Column: Circle locked strictly inside left box, overlapping portrait */}
         <div
-          className={`order-2 lg:order-1 lg:col-span-5 flex items-center justify-center transition-all duration-700 delay-150 ease-out ${
+          className={`order-2 lg:order-1 lg:col-span-5 flex items-center justify-center lg:justify-start transition-all duration-700 delay-150 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <div className="relative w-[290px] h-[360px] sm:w-[360px] sm:h-[440px] flex items-end justify-center">
-            {/* Solid Editorial Red Circle */}
+          <div className="relative w-[300px] h-[360px] sm:w-[340px] sm:h-[410px] shrink-0">
+            {/* Solid Editorial Red Circle (Positioned right behind shoulder/back, safely inside box) */}
             <div
               style={{
-                transform: `translate3d(${-tilt.x * 0.6}px, ${-tilt.y * 0.6}px, 0)`,
+                left: "55px",
+                bottom: "35px",
+                transform: `translate3d(${-tilt.x * 0.5}px, ${-tilt.y * 0.5}px, 0)`,
               }}
-              className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] rounded-full bg-editorial-red shadow-[0_20px_50px_rgba(227,38,38,0.28)] transition-transform duration-300 ease-out z-0"
+              className="absolute w-[220px] h-[220px] sm:w-[255px] sm:h-[255px] rounded-full bg-editorial-red shadow-[0_20px_45px_rgba(227,38,38,0.28)] transition-transform duration-300 ease-out z-0 pointer-events-none"
             />
 
             {/* Subtle Outer Editorial Ring */}
             <div
               style={{
-                transform: `translate3d(${-tilt.x * 0.3}px, ${-tilt.y * 0.3}px, 0)`,
+                left: "40px",
+                bottom: "20px",
+                transform: `translate3d(${-tilt.x * 0.25}px, ${-tilt.y * 0.25}px, 0)`,
               }}
-              className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[295px] h-[295px] sm:w-[355px] sm:h-[355px] rounded-full border border-editorial-border/15 transition-transform duration-300 ease-out z-0 pointer-events-none"
+              className="absolute w-[250px] h-[250px] sm:w-[285px] sm:h-[285px] rounded-full border border-editorial-border/20 transition-transform duration-300 ease-out z-0 pointer-events-none"
             />
 
-            {/* Overlapping Portrait Cutout */}
+            {/* Portrait Cutout overlapping the left half of the red circle */}
             <div
               style={{
-                transform: `translate3d(${tilt.x * 0.7}px, ${tilt.y * 0.45}px, 0)`,
+                left: "-10px",
+                bottom: "0px",
+                transform: `translate3d(${tilt.x * 0.6}px, ${tilt.y * 0.4}px, 0)`,
               }}
-              className="relative z-10 h-full w-full flex items-end justify-center transition-transform duration-300 ease-out pointer-events-none"
+              className="absolute z-10 h-[92%] flex items-end pointer-events-none transition-transform duration-300 ease-out"
             >
               {imgStage < 2 ? (
                 <img
                   src={imgSrc}
                   alt="Richa Kumari Verma"
                   onError={() => setImgStage((prev) => prev + 1)}
-                  className="h-[92%] w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.5)]"
+                  className="h-full w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
                 />
               ) : (
                 <div className="h-[75%] w-[230px] border border-editorial-border/20 bg-editorial-surface/80 flex items-center justify-center text-center px-4">
@@ -81,7 +86,7 @@ export default function Education({ theme }) {
             </div>
 
             {/* CGPA Highlight Pill */}
-            <div className="liquid-glass absolute -bottom-3 left-2 sm:left-4 z-20 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-editorial-text font-semibold">
+            <div className="liquid-glass absolute -bottom-3 left-0 z-20 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-editorial-text font-semibold">
               9.37 CGPA • CSE
             </div>
           </div>
@@ -89,7 +94,7 @@ export default function Education({ theme }) {
 
         {/* Right Column: MY EDUCATION Heading + Academic Timeline */}
         <div
-          className={`order-1 lg:order-2 lg:col-span-7 transition-all duration-700 ease-out ${
+          className={`order-1 lg:order-2 lg:col-span-7 relative z-20 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -103,7 +108,6 @@ export default function Education({ theme }) {
             <span className="text-editorial-red">EDUCATION</span>
           </h2>
 
-          {/* Editorial Education Entries */}
           <div className="space-y-6">
             {educationData.map((item) => (
               <article

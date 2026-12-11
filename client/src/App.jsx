@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Education from "./components/Education";
+import Skills from "./components/Skills";
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -22,6 +23,7 @@ export default function App() {
       <Hero theme={theme} toggleTheme={toggleTheme} />
       <About theme={theme} />
       <Education theme={theme} />
+      <Skills theme={theme} />
     </main>
   );
 }
