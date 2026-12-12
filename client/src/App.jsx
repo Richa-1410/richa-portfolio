@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Education from "./components/Education";
 import Skills from "./components/Skills";
+import Projects from "./components/Projects";
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -24,6 +25,7 @@ export default function App() {
       <About theme={theme} />
       <Education theme={theme} />
       <Skills theme={theme} />
+      <Projects theme={theme} />
     </main>
   );
 }
