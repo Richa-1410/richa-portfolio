@@ -1,10 +1,12 @@
 import { useState } from "react";
 import useInView from "../hooks/useInView";
 import projectsData, { projectCategories } from "../data/projects";
+import ProjectModal from "./ProjectModal";
 
 export default function Projects({ theme }) {
   const [sectionRef, isVisible] = useInView(0.15);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const isLight = theme === "light";
 
@@ -28,7 +30,7 @@ export default function Projects({ theme }) {
         >
           <div>
             <p className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-editorial-red font-semibold mb-4">
-              04 / Projects
+              04 / Selected Work
             </p>
             <h2 className="font-display uppercase text-editorial-text leading-[0.9] tracking-tight text-6xl sm:text-7xl md:text-8xl">
               FEATURED
@@ -44,7 +46,8 @@ export default function Projects({ theme }) {
                 : "text-[#F4F4F2]/75 font-light"
             }`}
           >
-            
+            A curated selection of full-stack builds, data analytics pipelines,
+            and clean frontend interfaces—click any card for the full breakdown.
           </p>
         </div>
 
@@ -81,20 +84,21 @@ export default function Projects({ theme }) {
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className={`group relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${
+              onClick={() => setSelectedProject(project)}
+              className={`group relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 backdrop-blur-xl cursor-pointer transition-all duration-300 hover:-translate-y-1.5 ${
                 isLight
                   ? "bg-[#F8F3EB]/75 border border-[#111111]/12 hover:border-editorial-red/60 shadow-[0_12px_30px_rgba(17,17,17,0.08)]"
                   : "bg-white/[0.04] border border-white/10 hover:border-editorial-red/70 shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
               }`}
             >
-              {/* Top Accent Line on Hover */}
+              {/* Top Red Accent Reveal on Hover */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-6 right-6 h-[2px] bg-editorial-red scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
               />
 
               <div>
-                {/* Index Number + Category Badge */}
+                {/* Index Number + Badge */}
                 <div className="flex items-center justify-between gap-3 mb-5">
                   <span className="font-display text-3xl text-editorial-red/90 tracking-wide leading-none">
                     {project.number}
@@ -151,37 +155,53 @@ export default function Projects({ theme }) {
               </div>
 
               {/* Card Footer Actions */}
-              <div className="mt-7 pt-4 border-t border-editorial-border/15 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em] font-semibold">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-editorial-text hover:text-editorial-red transition-colors"
-                >
-                  <span>GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-
-                {project.liveUrl ? (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="mt-7 pt-4 border-t border-editorial-border/15 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em] font-semibold"
+              >
+                <div className="flex items-center gap-4">
                   <a
-                    href={project.liveUrl}
+                    href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-editorial-red hover:opacity-80 transition-opacity"
+                    className="inline-flex items-center gap-1 text-editorial-text hover:text-editorial-red transition-colors"
                   >
-                    <span>Live Demo</span>
+                    <span>GitHub</span>
                     <span aria-hidden="true">↗</span>
                   </a>
-                ) : (
-                  <span className="text-[10px] text-editorial-muted">
-                    {project.year}
-                  </span>
-                )}
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-editorial-red hover:opacity-80 transition-opacity"
+                    >
+                      <span>Live</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="text-editorial-muted hover:text-editorial-red transition-colors"
+                >
+                  Details →
+                </button>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      {/* Case-Study Modal */}
+      <ProjectModal
+        project={selectedProject}
+        theme={theme}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }
