@@ -174,3 +174,20 @@ html[data-theme="light"] body {
 .animate-bounce-assemble {
   animation: bounceAssemble 2.6s both;
 }
+/* Gentle Mini-Float for Project Card Tech Icons */
+@keyframes floatMini {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+.float-card-mini {
+  animation: floatMini 4.2s ease-in-out infinite;
+}
+
+.float-card-mini:hover {
+  animation-play-state: paused;
+}
