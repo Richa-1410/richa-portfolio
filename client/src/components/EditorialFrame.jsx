@@ -117,7 +117,7 @@ export function BottomBar() {
           href="mailto:richakumariverma6161@gmail.com"
           className="hover:text-editorial-red transition-colors"
         >
-          richakumariverma6161@gmail.com
+          richaverma6161@gmail.com
         </a>
       </div>
       <span>Frontend Developer • India</span>
