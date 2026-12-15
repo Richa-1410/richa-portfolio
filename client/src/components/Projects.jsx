@@ -275,7 +275,7 @@ export default function Projects({ theme }) {
         >
           <div>
             <p className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-editorial-red font-semibold mb-4">
-              04 / Selected Work
+              04 / Projects
             </p>
             <h2 className="font-display uppercase text-editorial-text leading-[0.9] tracking-tight text-6xl sm:text-7xl md:text-8xl">
               FEATURED
