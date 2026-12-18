@@ -13,16 +13,16 @@ export function TopBar({ theme, toggleTheme }) {
     theme === "dark" ? "text-[#B8B8B8]" : "text-[#4A4A4A]";
 
   return (
-    <header className="fixed top-4 sm:top-5 left-0 right-0 z-50 flex items-center justify-center px-4 sm:px-8 pointer-events-none">
-      <div className="w-full max-w-6xl flex items-center justify-between">
+    <header className="fixed top-4 sm:top-5 left-0 right-0 z-50 flex items-center justify-center px-3 sm:px-8 pointer-events-none">
+      <div className="w-full max-w-6xl flex items-center justify-between gap-2 sm:gap-4">
         {/* Left spacer to keep glass nav pill centered on desktop */}
-        <div className="hidden md:block w-10" />
+        <div className="hidden md:block w-10 shrink-0" />
 
-        {/* Floating Liquid Glass Nav Pill */}
+        {/* Floating Liquid Glass Nav Pill (clips sheen, scrolls links smoothly on mobile) */}
         <nav
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setGlint((prev) => ({ ...prev, active: false }))}
-          className={`liquid-glass pointer-events-auto relative overflow-hidden rounded-full px-5 sm:px-7 py-2.5 flex items-center gap-4 sm:gap-7 text-[10px] sm:text-xs tracking-[0.18em] uppercase font-medium transition-all duration-300 ${navTextColor}`}
+          className={`liquid-glass pointer-events-auto relative min-w-0 max-w-full overflow-hidden rounded-full transition-all duration-300 ${navTextColor}`}
         >
           {/* Subtle cursor-tracking liquid sheen */}
           <span
@@ -36,21 +36,39 @@ export function TopBar({ theme, toggleTheme }) {
             className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           />
 
-          <a href="#about" className="relative z-10 hover:text-editorial-red transition-colors">
-            About
-          </a>
-          <a href="#education" className="relative z-10 hover:text-editorial-red transition-colors">
-            Education
-          </a>
-          <a href="#skills" className="relative z-10 hover:text-editorial-red transition-colors">
-            Skills
-          </a>
-          <a href="#projects" className="relative z-10 hover:text-editorial-red transition-colors">
-            Projects
-          </a>
-          <a href="#contact" className="relative z-10 hover:text-editorial-red transition-colors">
-            Contact
-          </a>
+          {/* Horizontally scrollable links container for mobile */}
+          <div className="relative z-10 flex items-center gap-3.5 sm:gap-7 px-4 sm:px-7 py-2.5 overflow-x-auto no-scrollbar text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.18em] uppercase font-medium">
+            <a
+              href="#about"
+              className="shrink-0 whitespace-nowrap hover:text-editorial-red transition-colors"
+            >
+              About
+            </a>
+            <a
+              href="#education"
+              className="shrink-0 whitespace-nowrap hover:text-editorial-red transition-colors"
+            >
+              Education
+            </a>
+            <a
+              href="#skills"
+              className="shrink-0 whitespace-nowrap hover:text-editorial-red transition-colors"
+            >
+              Skills
+            </a>
+            <a
+              href="#projects"
+              className="shrink-0 whitespace-nowrap hover:text-editorial-red transition-colors"
+            >
+              Projects
+            </a>
+            <a
+              href="#contact"
+              className="shrink-0 whitespace-nowrap hover:text-editorial-red transition-colors"
+            >
+              Contact
+            </a>
+          </div>
         </nav>
 
         {/* Matching Liquid Glass Sun / Moon Toggle */}
@@ -58,7 +76,7 @@ export function TopBar({ theme, toggleTheme }) {
           onClick={toggleTheme}
           aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          className={`liquid-glass pointer-events-auto w-10 h-10 flex items-center justify-center rounded-full hover:text-editorial-red hover:scale-105 transition-all duration-200 ${navTextColor}`}
+          className={`liquid-glass pointer-events-auto shrink-0 w-10 h-10 flex items-center justify-center rounded-full hover:text-editorial-red hover:scale-105 transition-all duration-200 ${navTextColor}`}
         >
           {theme === "dark" ? (
             <svg
@@ -104,7 +122,7 @@ export function TopBar({ theme, toggleTheme }) {
 export function BottomBar() {
   return (
     <footer className="w-full flex flex-wrap items-center justify-between gap-4 text-[11px] sm:text-xs font-medium text-editorial-muted px-6 sm:px-12 pb-6 z-20">
-      <div className="flex items-center gap-6">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <a
           href="https://github.com/Richa-1410"
           target="_blank"
@@ -114,7 +132,7 @@ export function BottomBar() {
           github.com/Richa-1410
         </a>
         <a
-          href="mailto:richakumariverma6161@gmail.com"
+          href="mailto:richaverma6161@gmail.com"
           className="hover:text-editorial-red transition-colors"
         >
           richaverma6161@gmail.com

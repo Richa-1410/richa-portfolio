@@ -191,3 +191,11 @@ html[data-theme="light"] body {
 .float-card-mini:hover {
   animation-play-state: paused;
 }
+/* Hide scrollbar on mobile horizontal-scroll navbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
