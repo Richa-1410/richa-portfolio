@@ -4,8 +4,7 @@ import useInView from "../hooks/useInView";
 export default function About({ theme }) {
   const [sectionRef, isVisible] = useInView(0.2);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  // 0 = try /about-portrait.png, 1 = fallback /hero-portrait.png, 2 = text box
-  const [imgStage, setImgStage] = useState(0);
+  const [imgError, setImgError] = useState(false);
 
   const isLight = theme === "light";
 
@@ -19,9 +18,6 @@ export default function About({ theme }) {
   const handleMouseLeave = () => {
     setTilt({ x: 0, y: 0 });
   };
-
-  const imgSrc =
-    imgStage === 0 ? "/about-portrait.png" : "/hero-portrait.png";
 
   return (
     <section
@@ -138,17 +134,17 @@ export default function About({ theme }) {
               }}
               className="relative z-10 h-full w-full flex items-end justify-center transition-transform duration-300 ease-out pointer-events-none"
             >
-              {imgStage < 2 ? (
+              {!imgError ? (
                 <img
-                  src={imgSrc}
+                  src="/hero-portrait.png"
                   alt="Richa Kumari Verma portrait"
-                  onError={() => setImgStage((prev) => prev + 1)}
+                  onError={() => setImgError(true)}
                   className="h-[92%] w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.5)]"
                 />
               ) : (
                 <div className="h-[75%] w-[230px] border border-editorial-border/20 bg-editorial-surface/80 flex items-center justify-center text-center px-4">
                   <span className="text-xs text-editorial-muted">
-                    Add <code className="text-editorial-red">about-portrait.png</code> in <code className="text-editorial-red">client/public/</code>
+                    Add <code className="text-editorial-red">hero-portrait.png</code> in <code className="text-editorial-red">client/public/</code>
                   </span>
                 </div>
               )}

@@ -11,7 +11,7 @@ const educationData = [
   {
     id: 2,
     degree: "Senior Secondary (Class XII)",
-    institution: "Higher Secondary School", // Apne school ka naam yahan update kar lena
+    institution: "St. Mary's School, Mainpuri",
     period: "Class 12th",
     score: "90%",
     description:
@@ -20,7 +20,7 @@ const educationData = [
   {
     id: 3,
     degree: "Secondary (Class X)",
-    institution: "High School", // Apne school ka naam yahan update kar lena
+    institution: "St. Mary's School, Mainpuri",
     period: "Class 10th",
     score: "96.6%",
     description:

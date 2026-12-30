@@ -67,6 +67,16 @@ export default function Hero({ theme, toggleTheme }) {
           )}
         </div>
 
+        {/* Mobile-only bottom scrim so Hero bio remains legible over portrait */}
+        <div
+          aria-hidden="true"
+          className={`sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-44 z-[15] ${
+            isLight
+              ? "bg-gradient-to-t from-[#F3ECE1]/95 via-[#F3ECE1]/70 to-transparent"
+              : "bg-gradient-to-t from-black/85 via-black/50 to-transparent"
+          }`}
+        />
+
         {/* Bottom-Left Editorial Bio Blurb */}
         <div className="absolute left-6 sm:left-12 bottom-6 sm:bottom-10 max-w-xs z-20 border-l-2 border-editorial-red pl-3.5">
           <p

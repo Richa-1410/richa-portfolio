@@ -37,7 +37,7 @@ export function TopBar({ theme, toggleTheme }) {
           />
 
           {/* Horizontally scrollable links container for mobile */}
-          <div className="relative z-10 flex items-center gap-3.5 sm:gap-7 px-4 sm:px-7 py-2.5 overflow-x-auto no-scrollbar text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.18em] uppercase font-medium">
+          <div className="relative z-10 flex items-center gap-2.5 sm:gap-7 px-3 sm:px-7 py-2.5 overflow-x-auto no-scrollbar text-[9.5px] sm:text-xs tracking-[0.08em] sm:tracking-[0.18em] uppercase font-medium">
             <a
               href="#about"
               className="shrink-0 whitespace-nowrap hover:text-editorial-red transition-colors"

@@ -23,6 +23,7 @@ An editorial-style personal developer portfolio built with **React**, **Vite**, 
 | Project | Category | Links |
 | :--- | :--- | :--- |
 | **ExitLens** — Automated Subscription Audit & Dark-Pattern Detector (HackIIITD • ESYA'26) | Full-Stack | [GitHub](https://github.com/Ritweek17/ExitLens-HACKIIITD) · [Live Demo](https://exitlens-hackiiitd-frontend.onrender.com/) |
+| **GeoDrop** — Location & Time-Locked Digital Time Capsules (MERN) | Full-Stack | [GitHub](https://github.com/Richa-1410/Geo_Drop) · [Live Demo](https://geodrop-tbzd.onrender.com) |
 | **Retail Customer RFM Analysis** — 541K+ Transaction Segmentation & Power BI KPI Dashboard | Data Analytics | [GitHub](https://github.com/Richa-1410/Customner_Segmentation_RFM_Analysis_Project) |
 | **Amazon Storefront Clone** — Pure Semantic HTML5 & CSS3 E-Commerce Interface | Frontend | [GitHub](https://github.com/Richa-1410/Richa-1410.github.io) · [Live Demo](https://richa-1410.github.io) |
 
@@ -74,7 +75,7 @@ richa-portfolio/
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/Richa-1410/richa-portfolio.git](https://github.com/Richa-1410/richa-portfolio.git)
+git clone https://github.com/Richa-1410/richa-portfolio.git
 
 # 2. Navigate into the client folder
 cd richa-portfolio/client

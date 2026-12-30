@@ -6,6 +6,22 @@ import ProjectModal from "./ProjectModal";
 // Official Devicon URLs + Custom Adaptive SVGs for non-Devicon tools
 function TechIconGraphic({ name, isLight }) {
   const devicons = {
+    React: {
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    },
+    "Node.js": {
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+    },
+    Express: {
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+      invertOnDark: true,
+    },
+    MongoDB: {
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+    },
+    "Tailwind CSS": {
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+    },
     "Next.js": {
       src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
       invertOnDark: true,
@@ -165,6 +181,19 @@ function TechIconGraphic({ name, isLight }) {
             fill={isLight ? "#111111" : "#F4F4F2"}
             fillOpacity="0.75"
           />
+        </svg>
+      );
+
+    case "Leaflet":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className="relative z-10 w-6 h-6">
+          <path
+            d="M12 3.5c-3.8 0-6.8 3-6.8 6.8 0 4.8 6.8 10.2 6.8 10.2s6.8-5.4 6.8-10.2c0-3.8-3-6.8-6.8-6.8Z"
+            stroke="#199900"
+            strokeWidth="1.9"
+            fill="rgba(25,153,0,0.2)"
+          />
+          <circle cx="12" cy="10.2" r="2.3" fill="#77B82A" />
         </svg>
       );
 

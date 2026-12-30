@@ -5,7 +5,7 @@ import educationData from "../data/education";
 export default function Education({ theme }) {
   const [sectionRef, isVisible] = useInView(0.18);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [imgStage, setImgStage] = useState(0);
+  const [imgError, setImgError] = useState(false);
 
   const isLight = theme === "light";
 
@@ -19,9 +19,6 @@ export default function Education({ theme }) {
   const handleMouseLeave = () => {
     setTilt({ x: 0, y: 0 });
   };
-
-  const imgSrc =
-    imgStage === 0 ? "/education-portrait.png" : "/hero-portrait.png";
 
   return (
     <section
@@ -68,17 +65,17 @@ export default function Education({ theme }) {
               }}
               className="absolute z-10 h-[92%] flex items-end pointer-events-none transition-transform duration-300 ease-out"
             >
-              {imgStage < 2 ? (
+              {!imgError ? (
                 <img
-                  src={imgSrc}
+                  src="/hero-portrait.png"
                   alt="Richa Kumari Verma"
-                  onError={() => setImgStage((prev) => prev + 1)}
+                  onError={() => setImgError(true)}
                   className="h-full w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
                 />
               ) : (
                 <div className="h-[75%] w-[230px] border border-editorial-border/20 bg-editorial-surface/80 flex items-center justify-center text-center px-4">
                   <span className="text-xs text-editorial-muted">
-                    Add <code className="text-editorial-red">education-portrait.png</code> in{" "}
+                    Add <code className="text-editorial-red">hero-portrait.png</code> in{" "}
                     <code className="text-editorial-red">client/public/</code>
                   </span>
                 </div>

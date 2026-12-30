@@ -22,8 +22,37 @@ const projectsData = [
     liveUrl: "https://exitlens-hackiiitd-frontend.onrender.com/",
   },
   {
-    id: "rfm-segmentation",
+    id: "geodrop",
     number: "02",
+    title: "GeoDrop",
+    subtitle: "Location & Time-Locked Digital Time Capsules",
+    category: "Full-Stack",
+    year: "2026",
+    badge: "MERN • Geospatial",
+    summary:
+      "A full-stack MERN platform where users drop digital time capsules at real-world map coordinates—unlockable only within a 50-meter radius and after the scheduled unlock time.",
+    overview:
+      "GeoDrop combines interactive OpenStreetMap/Leaflet mapping with MongoDB Atlas 2dsphere geospatial queries and Socket.io updates. Receivers can discover nearby capsules on the map and unlock notes or memories only when physically within 50 meters (verified server-side via $geoNear) and once the unlock timestamp arrives.",
+    highlights: [
+      "Server-side 50-meter geofence enforcement using MongoDB 2dsphere indexes and $geoNear aggregation.",
+      "Time-locked capsule release mechanism paired with JWT + bcryptjs authentication.",
+      "Interactive Leaflet & OpenStreetMap UI with real-time Socket.io sync and a Simulate Location demo mode.",
+      "Built for lightweight performance on low-RAM hardware with Vite, Tailwind CSS, and Node.js/Express.",
+    ],
+    techStack: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Tailwind CSS",
+      "Leaflet",
+    ],
+    githubUrl: "https://github.com/Richa-1410/Geo_Drop",
+    liveUrl: "https://geodrop-tbzd.onrender.com",
+  },
+  {
+    id: "rfm-segmentation",
+    number: "03",
     title: "Retail Customer RFM Analysis",
     subtitle: "Transactional Segmentation & Power BI KPI Dashboard",
     category: "Data Analytics",
@@ -46,7 +75,7 @@ const projectsData = [
   },
   {
     id: "amazon-clone",
-    number: "03",
+    number: "04",
     title: "Amazon Storefront Clone",
     subtitle: "Pure HTML5 & CSS3 E-Commerce Interface",
     category: "Frontend",
